@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary fw-bold">📁 Сховище договорів</h1>
+            <div>
+                <a href="/add-contract" class="btn btn-success shadow-sm">➕ Додати договір</a>
+                <a href="/api/contracts" target="_blank" class="btn btn-outline-secondary shadow-sm">{ JSON }</a>
+            </div>
+        </div>
+        <hr>
+        
+        <div class="row mt-4">
+            <% if (contracts.length > 0) { %>
+                <% contracts.forEach(contract => { %>
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm h-100 border-0">
+                            <div class="card-body">
+                                <h5 class="card-title text-dark fw-bold"><%= contract.clientName %></h5>
+                                <h6 class="card-subtitle mb-3 text-muted"><%= contract.contractType %></h6>
+                                <p class="card-text">
+                                    <strong>Діє до:</strong> 
+                                    <span class="badge bg-info text-dark fs-6"><%= contract.validityPeriod %></span>
+                                </p>
+                            </div>
+                            <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                                <a href="/edit/<%= contract._id %>" class="btn btn-sm btn-outline-warning">✏️ Редагувати</a>
+                                <button onclick="deleteContract('<%= contract._id %>')" class="btn btn-sm btn-outline-danger">🗑️ Видалити</button>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12">
+                    <div class="alert alert-warning text-center shadow-sm">
+                        Немає жодного договору. Додайте свій перший запис!
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script>
+        function deleteContract(id) {
+            // Додали вікно-перевірку перед видаленням
+            if(confirm('Ви впевнені, що хочете назавжди видалити цей договір?')) {
+                fetch('/contracts/' + id, { method: 'DELETE' })
+                    .then(res => { if (res.ok) window.location.reload(); })
+                    .catch(err => console.error(err));
+            }
+        }
+    </script>
+</body>
+</html>

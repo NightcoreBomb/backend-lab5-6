@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex align-items-center" style="min-height: 100vh;">
+    <div class="container">
+        <div class="card shadow-lg mx-auto border-0" style="max-width: 500px;">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h3 class="mb-0">📝 Новий договір</h3>
+            </div>
+            <div class="card-body p-4">
+                <form action="/add-contract" method="POST">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Назва фірми-клієнта:</label>
+                        <input type="text" name="clientName" class="form-control" placeholder="Наприклад: ТОВ 'Рога і Копита'" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Вид договору:</label>
+                        <select name="contractType" class="form-select" required>
+                            <option value="" disabled selected>Оберіть зі списку...</option>
+                            <option value="Купівля-продаж">Купівля-продаж</option>
+                            <option value="Оренда приміщення">Оренда приміщення</option>
+                            <option value="Надання послуг">Надання послуг</option>
+                            <option value="Трудовий контракт">Трудовий контракт</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Термін дії (до якої дати):</label>
+                        <input type="date" name="validityPeriod" class="form-control" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">💾 Зберегти договір</button>
+                        <a href="/contracts" class="btn btn-outline-secondary">Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
